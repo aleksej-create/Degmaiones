@@ -49,7 +49,7 @@ html, body {
 }
 #rotate-overlay p { font-size: 1.2em; color: #ffd700; }
 
-@media (orientation: landscape) {
+@media (orientation: landscape) and (pointer:coarse) {
     #rotate-overlay { display: flex; }
 }
 
@@ -94,11 +94,14 @@ html, body {
     grid-template-columns: repeat(16, 1fr);
     grid-template-rows: repeat(16, 1fr);
     gap: 3px;
-    background: rgba(68, 68, 68, 0.45);   /* полупрозрачный фон сетки */
+    aspect-ratio: 1 / 1;          /* сетка всегда квадрат */
+    max-height: 100%;
+    max-width: 100%;
+    margin: 0 auto;               /* центрируем по горизонтали */
+    background: rgba(68, 68, 68, 0.45);
     border: 2px solid #555;
     border-radius: 8px;
     padding: 4px;
-    width: 100%;
     min-height: 0;
     overflow: hidden;
     backdrop-filter: blur(2px);
